@@ -1,0 +1,16 @@
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Izinkan folder public diproses oleh Laravel
+    RewriteRule ^public/ - [L]
+
+    # Lindungi file tersembunyi seperti .env
+    RewriteRule (^|/)\. - [F,L]
+
+    # Lindungi file konfigurasi utama
+    RewriteRule ^(artisan|composer\.(json|lock))$ - [F,L]
+
+    # Arahkan website ke folder public
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
