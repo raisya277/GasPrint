@@ -1,0 +1,24 @@
+/* GasPrint | Bagian Naila */
+.rate:focus-visible,.gp-product-img:focus-within{outline:3px solid #101d49;outline-offset:3px}
+.gp-product-img{overflow:hidden;position:relative}
+.product-link{position:absolute;inset:0;z-index:1}
+[data-tilt]>:is(img,i){pointer-events:none;transform-origin:50% 65%}
+@media(prefers-reduced-motion:no-preference){
+ [data-tilt]>:is(img,i){transition:transform .34s cubic-bezier(.2,1.6,.4,1)}
+ [data-tilt]:is(:focus-visible,:focus-within,.pressed)>:is(img,i){transform:translateY(-7%) rotate(-9deg) scale(1.08)}
+ .gp-product-img:is(:focus-within,.pressed)>img{transform:rotate(-3deg) scale(1.12)}
+ @media(hover:hover){
+  [data-tilt]:hover>:is(img,i){transform:translateY(-7%) rotate(-9deg) scale(1.08)}
+  .gp-product-img:hover>img{transform:rotate(-3deg) scale(1.12)}
+ }
+}
+#print,#jilid,#dokumen,#pembayaran{scroll-margin-top:110px}
+:is(#pembayaran,#dokumen):target h3{width:fit-content;box-shadow:inset 0 -.38em #F7EB4F}
+a.gp-price-card{color:inherit;text-decoration:none;align-items:center}
+a.gp-price-card span:last-child{flex-shrink:0}
+a.gp-price-card:is(:hover,:focus-visible){background:#fff9b8;color:#101d49}
+@media(max-width:480px){
+ a.gp-price-card{font-size:.9rem;gap:6px}
+ .rates .rate{min-height:193rem;height:auto;padding-bottom:86rem}
+ .rates .rate img{height:68rem}
+}

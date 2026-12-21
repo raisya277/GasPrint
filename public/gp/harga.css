@@ -1,0 +1,61 @@
+/* GasPrint | Bagian Naila */
+body{min-height:100svh;background:linear-gradient(165deg,#82b0db 8%,#b5d8f7 55%,#f3faff)}
+.pricelist{padding:105rem 0 50rem}
+.price-intro,.price-heading,.atk-link,.back-link,.price-note{display:flex;align-items:center}
+.price-intro{justify-content:space-between;margin:0 0 30rem}
+.back-link{width:fit-content;font-size:max(14px,15rem);font-weight:750;gap:9px}
+.back-link:hover{text-decoration:underline}
+.price-intro h1{font:400 79rem/1.15 Anton,sans-serif;letter-spacing:-.042em;margin:15rem 0 10rem}
+.price-intro h1 span{color:#F7EB4F;text-shadow:0 4rem #101D49}
+.price-intro p{font-size:max(15px,17rem)}
+.price-intro .printer{width:27%;filter:drop-shadow(0 14rem 10rem #101d4926)}
+.price-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24rem}
+.tariffs,.atk-link{border-radius:24rem;overflow:hidden;box-shadow:0 14rem 35rem #101d4910}
+.tariffs{background:white}
+.tariffs:target{outline:3px solid #101D49;outline-offset:5px}
+.price-heading{gap:14rem;padding:0 27rem;height:89rem;background:#101D49;color:white}
+.price-heading h2{font-size:35rem;letter-spacing:-.045em}
+.price-heading span{font-size:max(13px,15rem);color:#c8def6;align-self:center}
+.price-heading img{width:73rem;height:73rem;object-fit:contain;margin-left:auto;mix-blend-mode:lighten}
+.price-body{padding:5rem 17rem 9rem}
+.tariffs a.gp-price-card{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:13rem;align-items:center;padding:12rem;min-height:59rem;border-bottom:1px solid #dae7f3;font-size:max(15px,17rem);font-weight:650}
+.tariffs a.gp-price-card:last-child{border-bottom:0}
+.tariffs a.gp-price-card:is(:hover,:focus-visible){background:#F7EB4F;border-radius:12rem}
+.gp-price-card>span{overflow-wrap:anywhere}
+.gp-price-card b{font-weight:800;letter-spacing:-.03em}
+.gp-price-card small{display:inline-block;background:#fff6a3;border-radius:7rem;padding:4rem 8rem;font-size:max(11px,12rem);font-weight:800}
+.gp-price-card i{background:#e6f3ff;border-radius:50%;display:grid;place-items:center;width:31rem;height:31rem;font-size:15rem}
+.gp-price-card:hover i{color:white;background:#101D49}
+.price-note,.unavailable{font-size:max(13px,14rem);gap:9rem;margin:17rem 8rem;line-height:1.5}
+.atk-link{background:#F7EB4F;gap:22rem;padding:21rem 28rem;margin-top:22rem}
+.atk-link img{width:90rem;aspect-ratio:1;object-fit:contain;border-radius:50%;padding:7rem;background:#101D49}
+.atk-link h3{font-size:27rem;letter-spacing:-.05em;margin-bottom:12rem}
+.atk-link span{font-size:max(14px,16rem);font-weight:800}
+.atk-link:hover span{text-decoration:underline}
+@media(max-width:1024px){.pricelist{padding-top:95px;width:92%}}
+@media(max-width:800px){
+ .pricelist{max-width:580px}
+ .price-columns{grid-template-columns:100%;gap:25px}
+ .price-intro{position:relative}
+ .price-intro h1{font-size:clamp(43px,12vw,65px)}
+ .price-intro .printer{position:absolute;right:0;top:15px;width:28%}
+ .price-heading{height:76px;padding:0 18px}
+ .price-body{padding:4px 10px}
+ .tariffs a.gp-price-card{padding:12px 7px;gap:7px;min-height:53px}
+ .price-note{align-items:baseline}
+ .atk-link{padding:20px;gap:15px}
+ .atk-link img{width:23%}
+}
+.tariffs a.gp-price-card{touch-action:manipulation;min-height:50px}
+.gp-price-card i,.atk-link i,.back-link i,.quote button i{pointer-events:none}
+.quote{max-width:680px;padding-top:max(102px,112rem)}
+.quote .tariffs{background:white}
+.quote .price-heading{min-height:78px;height:auto;padding-block:9px}
+.quote h2{font-size:clamp(22px,3vw,34px);overflow-wrap:anywhere}
+.quote-body{padding:clamp(18px,3vw,32px);font-size:clamp(15px,1.4vw,19px)}
+.quantities,.quote-total{display:flex;align-items:center;gap:15px;margin:20px 0;font-weight:750}
+.quantities label{min-width:0;flex:1}
+.quantities input{display:block;width:100%;padding:12px;background:#f3f8ff;border:1px solid #c2d7ec;color:inherit;border-radius:12px;margin-top:7px;font:inherit}
+.quote-total{background:#f7eb4f;border-radius:14px;padding:16px;justify-content:space-between;flex-wrap:wrap}
+.quote-total output{font-size:1.35em;font-weight:800}
+.quote button{width:100%;min-height:48px;padding:10px;gap:8px}
