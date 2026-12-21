@@ -1,0 +1,39 @@
+/* GasPrint | Bagian Adnan */
+.cashhero .printer{width:29%;max-height:163px;filter:drop-shadow(0 12px 8px #101d4926)}
+.job,.job-data,.document{display:grid;align-items:center;gap:16px}
+.job{grid-template-columns:minmax(0,1fr) 135px 163px;border-bottom:1px solid var(--gp-line);padding:19px 0}
+.job-data{grid-template-columns:1fr 1.35fr 1fr;overflow-wrap:anywhere}
+.job a,.back{text-decoration:none}
+.job small,.document small,.source-label,#delta{display:block;color:var(--gp-muted);font-size:.82rem;margin-top:4px}
+.job .get-file,.job .source-label{font-size:.85rem;justify-self:start}
+.get-file{font-weight:800;border-radius:12px;padding:11px;background:#e6f2ff}
+.job a:hover,.get-file:hover{color:#244e85}
+.job:hover .open-order,.get-file:hover{background:var(--yellow);color:var(--navy);border-color:transparent}
+.job-data:hover b{text-decoration:underline;text-underline-offset:4px}
+.job-note{white-space:pre-line;padding:14px 18px;background:#e8f4ff;border-radius:14px;font-size:.9rem}
+.document{grid-template-columns:auto minmax(0,1fr) auto;font-weight:700}
+.document>i{font-size:1.9rem}
+.progress-card{background:var(--navy);color:white}
+.progress-card .btn-pill{background:var(--yellow);color:var(--navy);border:none}
+.progress-card .btn-pill:hover{background:var(--blue)}
+.stages{list-style:none;padding:0;margin:20px 0}
+.stages li{display:flex;gap:13px;align-items:center;padding:7px 0;color:#abc6e5;font-size:.94rem}
+.stages li.reached{color:white;font-weight:800}
+.stages i{font-size:1.1rem}
+.reached i{color:var(--yellow)}
+#price{scroll-margin-top:100px}
+#delta{font-weight:700}
+@media(max-width:980px){
+.tools{display:grid;grid-template-columns:100%}.searchbox{max-width:none}
+.job{grid-template-columns:1fr 1fr}.job-data{grid-column:1/-1}
+}
+@media(max-width:650px){
+.cashhero h1{font-size:7.7vw}
+.filters{display:grid;grid-template-columns:1fr 1fr 39px;gap:5px}
+.filters select{padding:11px 20px 11px 8px;background-position:right 4px center;background-size:12px;font-size:clamp(.65rem,3.1vw,.85rem)}
+.refresh{width:39px;height:39px}
+.job,.job-data{gap:10px;font-size:.87rem}.job-data{grid-template-columns:1fr 1fr}
+.job-data>div:nth-child(2){text-align:right}.job-data>div:last-child{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.job .open-order{padding:10px 4px;min-width:0}
+.document{gap:8px;font-size:.85rem}.document .btn-pill{padding:10px}
+}
