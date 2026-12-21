@@ -1,0 +1,1 @@
+{{-- GasPrint | Bagian Adnan --}}<svg viewBox="0 0 60 52" width="60" fill="currentColor"><path d="M12 1h35v10H12zM0 40V20q0-7 7-7h45q7 0 7 7v20h-9V28H10v12zM14 31h31v10q0 10-11 10H6q8-4 8-20"/><path stroke="#F7EB4F" stroke-width="2.6" d="M20 38h19m-21 6h14"/><circle cx="50" cy="20" r="3" fill="#F7EB4F"/></svg>
