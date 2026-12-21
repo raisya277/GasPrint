@@ -1,0 +1,38 @@
+/* GasPrint | Bagian Raisya */
+body{background:radial-gradient(ellipse at 13% 92%,#deefff,transparent 68%),var(--b)}
+.account{width:86%;max-width:1120rem;min-height:100svh;margin:auto;padding:108rem 0 44rem;display:grid;grid-template-columns:46% 46%;justify-content:space-between;align-items:center}
+.welcome h1{font:400 105rem/1.05 Anton;letter-spacing:-.045em}
+.welcome h1 span{color:var(--y);text-shadow:0 5rem var(--n)}
+.welcome p{margin-top:28rem;max-width:416rem;font-size:19rem}
+.printer{display:block;margin:29rem 0 0 -12rem;width:315rem;filter:drop-shadow(0 18rem 12rem #101d4926)}
+.account-card{background:white;border-radius:30rem;padding:38rem 42rem 31rem;box-shadow:0 20rem 55rem #101d4921;min-width:0;overflow-wrap:anywhere}
+.account-card h2{font-size:41rem;margin-bottom:24rem}
+.credentials label{display:block;margin:17rem 0 7rem;font-size:15rem;font-weight:800}
+.credentials label span{font-weight:500;color:#546782}
+.field{display:flex;align-items:center;gap:13rem;border:1.4rem solid #c7d8e9;background:#f6faff;border-radius:14rem;padding-left:16rem;min-height:52rem}
+.field:focus-within{border-color:var(--n);box-shadow:0 0 0 3rem #82b0db55}
+.field input{font:500 max(16rem,16px) 'Plus Jakarta Sans',sans-serif;background:none;color:var(--n);border:none;outline:none;min-width:0;flex:1;padding:13rem 0}
+.field input::placeholder{color:#63728a}
+.field i{font-size:19rem}
+.reveal{width:50rem;height:48rem;display:grid;place-items:center}
+.reveal:hover{color:#32649e}
+.credentials .remember{display:flex;align-items:center;gap:9rem;cursor:pointer;font-weight:600}
+.remember input{accent-color:var(--n);height:19rem;width:19rem;margin:0;cursor:pointer}
+.account-card .primary{width:100%;margin-top:24rem;height:56rem}
+.primary:hover{background:var(--y)}
+.switch{border-top:2rem dashed #d6e2ef;margin-top:26rem;padding-top:21rem;text-align:center;font-size:16rem;display:flex;justify-content:center;gap:9rem;flex-wrap:wrap}
+.switch a,.switch button{font-weight:800;text-decoration:underline;text-underline-offset:4rem}
+.switch button{padding:6rem 12rem}
+.switch a:hover,.switch button:hover{color:#376897}
+.notice{margin-top:14rem}
+.verify-icon{display:inline-grid;place-items:center;background:var(--y);border-radius:50%;width:70rem;height:70rem;font-size:33rem;margin-bottom:22rem}
+.account-card [role]{margin-top:8rem;font-size:15rem;font-weight:700}
+.account-card [role=alert]{color:#ad2037}
+.account-card [role=status]{color:#146340}
+@media(min-width:801px) and (max-width:1100px){.account{width:92%;grid-template-columns:43% 54%;font-size:16px}.account-card{padding:28px}.account-card label,.switch,.account-card [role]{font-size:14px}.field{min-height:44px}.account-card .primary{height:46px}.welcome p{font-size:16px}}
+@media(max-width:800px){.account{width:90%;max-width:530px;grid-template-columns:100%;padding:96rem 0 40rem;align-content:center;gap:28rem}.welcome h1{font-size:clamp(42px,12vw,64px)}.welcome br{display:none}.welcome h1 span:before{content:" "}.welcome p{font-size:16rem;margin-top:15rem;max-width:none}.printer{display:none}.account-card{padding:27rem 23rem}.account-card h2{font-size:34rem}.credentials label{font-size:16rem}.account-card .primary{font-size:17rem}.field{gap:9rem;padding-left:12rem}.field input{width:100%}.reveal{height:48px;width:44px}.switch{font-size:15rem}}
+.demo-login{margin-top:18rem;text-align:center;font-size:max(14px,15rem);font-weight:750}
+.demo-login summary{cursor:pointer}
+.demo-login div{display:flex;justify-content:center;flex-wrap:wrap;gap:8rem;margin-top:12rem}
+.demo-login button{border-radius:10rem;background:#e6f2ff;padding:9rem 12rem}
+.demo-login button:is(:focus-visible,:hover){background:var(--y)}
