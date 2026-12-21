@@ -1,0 +1,39 @@
+/* GasPrint | Bagian Naila */
+/* Shared keyboard and pointer feedback for GasPrint navigation. */
+body>header{font-size:clamp(14px,1.49vw,24px)}
+body>header #nav{gap:clamp(1px,.55vw,11px)}
+body>header .accounts{gap:clamp(4px,.8vw,15px)}
+body>header #nav>*,body>header .accounts>a:not(.pill),.gp-nav .gp-nav-links a,.gp-nav #links a,.gp-nav a.gp-small{
+ display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+ padding:.58em .68em;border-radius:.72em;transition:color .16s,background-color .16s;
+}
+body>header .accounts .pill{min-height:2.25em}
+.gp-nav .gp-nav-links,.gp-nav #links{gap:clamp(1px,.45vw,10px)}
+.gp-nav .gp-nav-links a,.gp-nav #links a,.gp-nav a.gp-small{
+ font-size:clamp(16px,1.32vw,19px);font-weight:800;margin:0;opacity:1
+}
+.gp-nav .dropdown-toggle,.gp-nav .account summary{font-size:1rem}
+body>header #nav>*:is(:hover,:focus-visible),body>header .accounts>a:is(:hover,:focus-visible),
+.gp-nav .gp-nav-links a:is(:hover,:focus-visible),.gp-nav #links a:is(:hover,:focus-visible),
+.gp-nav .dropdown-item:is(:hover,:focus-visible),.gp-nav a.gp-small:is(:hover,:focus-visible),
+.gp-nav .btn-pill:is(:hover,:focus-visible),.gp-nav .account summary:is(:hover,:focus-visible){
+ color:#101D49;background:#F7EB4F;border-radius:.72em;text-decoration:none;box-shadow:none;border-color:transparent
+}
+@media(max-width:1199px){
+ .gp-nav .gp-nav-links a,.gp-nav #links a{padding:.55em .44em}
+}
+@media(max-width:990px){
+ body>header #nav>*,body>header .accounts>a:not(.pill){padding:.52em .4em}
+ .gp-nav #links a{font-size:15px}
+}
+@media(max-width:800px){
+ body>header{font-size:17px}
+ body>header #nav{gap:3px;padding:14px;align-items:stretch;max-height:75svh;overflow:auto}
+ body>header #nav>*{justify-content:flex-start;padding:10px 14px}
+}
+@media(max-width:767px){
+ .gp-nav #links{gap:2px}
+ .gp-nav #links a{font-size:clamp(11px,3.05vw,16px);padding:.52em .25em}
+ .gp-nav .dropdown-toggle{font-size:.92rem}
+}
+@media(max-width:365px){body>header{font-size:15px}.gp-nav #links a{font-size:10px}}
