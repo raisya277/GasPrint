@@ -1,8 +1,30 @@
-{{-- GasPrint | Bagian Adnan --}}@extends('layouts.publik')
+@extends('layouts.publik')
 
 @section('title', 'Katalog ATK')
 
 @section('content')
+{{-- GasPrint | Bagian Adnan: gambar contoh untuk produk tanpa foto admin. --}}
+@php
+    $posisiATK = [
+        'pulpen gel hitam 0.5' => '0% 0%',
+        'stopmap folio' => '33.3333% 0%',
+        'pensil 2b' => '66.6667% 0%',
+        'penghapus' => '100% 0%',
+        'map plastik kancing' => '0% 100%',
+        'stabilo' => '33.3333% 100%',
+        'sticky notes' => '66.6667% 100%',
+        'kertas hvs a4 (1 rim)' => '100% 100%',
+    ];
+@endphp
+<style>
+.gp-product-img .atk-contoh {
+    width: 64%;
+    aspect-ratio: 1;
+    background: url("{{ asset('gp/katalog-atk.png') }}") no-repeat;
+    background-size: 400% 200%;
+    mix-blend-mode: multiply;
+}
+</style>
 <section class="container py-5">
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
         <div>
@@ -17,6 +39,9 @@
 
     <div class="row g-3">
         @forelse ($produk as $p)
+            @php
+                $posisi = $posisiATK[strtolower(trim($p->nama))] ?? null;
+            @endphp
             <div class="col-6 col-md-4 col-lg-3 gp-fadein">
                 <div class="gp-product">
                     <div class="gp-product-img" data-tilt>
@@ -25,8 +50,11 @@
                         @endif
                         @if ($p->foto)
                             <img src="{{ route('atk.foto', $p) }}" alt="{{ $p->nama }}" loading="lazy">
+                        @elseif ($posisi)
+                            <i class="atk-contoh" role="img" aria-label="Ilustrasi {{ $p->nama }}"
+                               style="background-position: {{ $posisi }}"></i>
                         @else
-                            <i class="bi bi-pencil"></i>
+                            <i class="bi bi-box-seam" aria-hidden="true"></i>
                         @endif
                     </div>
                     <div class="p-3">
