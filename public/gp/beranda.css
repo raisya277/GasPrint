@@ -39,3 +39,7 @@
     color: white;
     border-color: transparent;
 }
+
+@media (min-width: 801px) {
+    .home .cards {grid-template-columns: repeat(2, minmax(0, 1fr))}
+}

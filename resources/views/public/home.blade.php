@@ -8,7 +8,7 @@
 :where(.hero .stage svg) {position:absolute;inset:0 auto auto 0;width:100%}
 :where(.hero .stage svg.machine) {width:35%;left:32.5%;top:40%}
 </style>
-<link rel="stylesheet" href="/gp/beranda.css?v=5">
+<link rel="stylesheet" href="/gp/beranda.css?v=6">
 <script defer src="/gp/printer.js?v=4"></script>
 @endpush
 @extends('layouts.rekaman')
@@ -56,16 +56,16 @@
 <section class="services" id="fitur"><div class="wrap">
 <div class="more" style="margin-top:0"><h2>Lebih dari <span>sekadar cetak.</span></h2></div>
 <div class="cards">
-@foreach([['geo-alt-fill','Lacak Pesanan','Lacak','/lacak'],['qr-code','Bayar QRIS atau di Tempat','Selengkapnya','/cara-pesan#pembayaran'],['list-check','Antrean yang Rapi','Lihat harga','#harga']] as [$icon,$title,$cta,$url])
 <article>
-@if($loop->first)
-<i class="bi bi-geo-alt-fill"></i>
-@elseif($loop->iteration===2)
-<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="7" width="24" height="24" rx="4"/><rect x="69" y="7" width="24" height="24" rx="4"/><rect x="7" y="69" width="24" height="24" rx="4"/><path d="M7 50h.1M26 50h19q5 0 5-5V26M50 7h.1M69 50h.1M93 50h.1M50 69h.1M50 93h.1M69 93V74q0-5 5-5h19M93 93h.1"/></svg>
-@else
-<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"><path d="M7 26l9 9 18-18m-27 57 9 9 18-18M52 22h41M52 50h41M52 78h41"/></svg>
-@endif<h3>{{ $title }}</h3><a href="{{ $url }}" class="pill">{{ $cta }} <i class="bi bi-arrow-right"></i></a></article>
-@endforeach
+    <i class="bi bi-geo-alt-fill"></i>
+    <h3>Lacak Pesanan</h3>
+    <a href="/lacak" class="pill">Lacak <i class="bi bi-arrow-right"></i></a>
+</article>
+<article>
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="7" width="24" height="24" rx="4"/><rect x="69" y="7" width="24" height="24" rx="4"/><rect x="7" y="69" width="24" height="24" rx="4"/><path d="M7 50h.1M26 50h19q5 0 5-5V26M50 7h.1M69 50h.1M93 50h.1M50 69h.1M50 93h.1M69 93V74q0-5 5-5h19M93 93h.1"/></svg>
+    <h3>Bayar QRIS atau di Tempat</h3>
+    <a href="/cara-pesan#pembayaran" class="pill">Selengkapnya <i class="bi bi-arrow-right"></i></a>
+</article>
 </div>
 </div></section>
 @php($place='Nanasan,+Malangjiwan,+Colomadu,+Karanganyar,+Jawa+Tengah+57177')
