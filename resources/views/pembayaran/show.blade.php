@@ -14,6 +14,9 @@
 @endsection
 
 @section('content')
+@php
+    $demoQr = config('preview.enabled') && app()->environment('local');
+@endphp
 <div class="row g-4">
     <div class="col-lg-7 vstack gap-4">
 
@@ -31,7 +34,7 @@
                     <label class="gp-option">
                         <input class="form-check-input me-2" type="radio" name="metode" value="qris" @checked($order->metode_bayar === 'qris') onchange="this.form.submit()">
                         <strong>QRIS</strong>
-                        <div class="gp-small text-gp-muted">Scan QRIS toko, upload bukti, pesanan dikerjakan setelah dicek kasir. Batas upload {{ $batasJam }} jam.</div>
+                        <div class="gp-small text-gp-muted">{{ $demoQr ? "Simulasikan pembayaran dan kirim bukti," : "Scan QRIS toko, upload bukti," }} pesanan dikerjakan setelah dicek kasir. Batas upload {{ $batasJam }} jam.</div>
                     </label>
                     <label class="gp-option {{ $wajibQris ? 'opacity-50' : '' }}">
                         <input class="form-check-input me-2" type="radio" name="metode" value="tunai" @checked($order->metode_bayar === 'tunai') @disabled($wajibQris) onchange="this.form.submit()">
@@ -57,7 +60,9 @@
                 @endif
                 <div class="row g-4 align-items-center">
                     <div class="col-md-5 text-center">
-                        @if ($adaQris)
+                        @if ($demoQr)
+                            @include('pembayaran.qr')
+                        @elseif ($adaQris)
                             <img src="{{ asset('images/qris.png') }}" alt="QRIS GasPrint" class="img-fluid rounded-4 border">
                         @else
                             {{-- Taruh gambar QRIS toko di public/images/qris.png --}}
@@ -69,7 +74,7 @@
                     <div class="col-md-7">
                         <div class="gp-eyebrow">Bayar tepat</div>
                         <div class="gp-display" style="font-size:2.6rem">Rp {{ number_format($order->total, 0, ',', '.') }}</div>
-                        <p class="gp-small text-gp-muted">{{ $adaQris ? 'Unggah tangkapan layar bukti pembayaran.' : 'Simulasi QRIS. Unggah gambar contoh untuk mencoba verifikasi kasir.' }} Maksimal 5 MB.</p>
+                        <p class="gp-small text-gp-muted">{{ $demoQr ? 'Tanpa transfer uang. Konfirmasi simulasi, lalu kirim bukti ke kasir.' : ($adaQris ? 'Unggah tangkapan layar bukti pembayaran.' : 'Simulasi QRIS. Unggah gambar contoh untuk mencoba verifikasi kasir.') }} Maksimal 5 MB.</p>
                         <form method="POST" action="{{ route('pembayaran.bukti', $order->kode) }}" enctype="multipart/form-data" class="vstack gap-2">
                             @csrf
                             <input type="file" name="bukti" accept="image/*" class="form-control" required>
