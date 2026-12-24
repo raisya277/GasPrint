@@ -2,6 +2,10 @@
 
 @section('title', 'Katalog ATK')
 
+@push('styles')
+<link href="{{ asset('gp/katalog.css') }}" rel="stylesheet">
+@endpush
+
 @section('content')
 {{-- GasPrint | Bagian Adnan: gambar contoh untuk produk tanpa foto admin. --}}
 @php
@@ -16,35 +20,45 @@
         'kertas hvs a4 (1 rim)' => '100% 100%',
     ];
 @endphp
-<style>
-.gp-product-img .atk-contoh {
-    width: 64%;
-    aspect-ratio: 1;
-    background: url("{{ asset('gp/katalog-atk.png') }}") no-repeat;
-    background-size: 400% 200%;
-    mix-blend-mode: multiply;
-}
-</style>
-<section class="container py-5">
-    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
-        <div>
-            <span class="gp-eyebrow">Katalog ATK</span>
-            <h1 class="gp-display mt-2 mb-0">Siap sidang. <span class="gp-fade">Siap ujian.</span></h1>
-        </div>
-        <form method="GET" class="d-flex gap-2" style="min-width: 280px;">
-            <input name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari produk">
-            <button class="btn-pill">Cari</button>
-        </form>
-    </div>
 
-    <div class="row g-3">
+<main class="atk">
+ <section class="atk-hero">
+    <div class="wrap">
+        <div>
+            <div class="atk-label">KATALOG ATK</div>
+            <h1>Siap sidang.<br><span>Siap ujian.</span></h1>
+        </div>
+        <img class="atk-art" src="{{ asset('gp/alat-tulis.svg') }}" alt="">
+    </div>
+ </section>
+ <div class="wrap">
+    <form class="tools" action="{{ route('atk.katalog') }}" method="GET" role="search">
+        <div class="find">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" name="q" aria-label="Cari produk ATK" value="{{ request('q') }}" placeholder="Cari alat tulis...">
+            <button>Cari</button>
+        </div>
+        <span class="count">{{ $produk->total() }} produk</span>
+        <label class="sorting"><i class="bi bi-sliders" aria-hidden="true"></i>
+            <select name="urut" aria-label="Urutkan produk" onchange="this.form.submit()">
+                @foreach(['stok'=>'Stok terbanyak','murah'=>'Harga terendah','mahal'=>'Harga tertinggi','nama'=>'Nama A–Z'] as $key=>$label)
+                    <option value="{{ $key }}" @selected(request('urut')===$key)>{{ $label }}</option>
+                @endforeach
+            </select>
+        </label>
+    </form>
+    @if(request()->filled('q'))
+        <p class="query">Hasil untuk “{{ request('q') }}” <a href="{{ route('atk.katalog') }}">Lihat semua ×</a></p>
+    @endif
+    <div class="catalog">
         @forelse ($produk as $p)
             @php
                 $posisi = $posisiATK[strtolower(trim($p->nama))] ?? null;
             @endphp
-            <div class="col-6 col-md-4 col-lg-3 gp-fadein">
+
                 <div class="gp-product">
                     <div class="gp-product-img" data-tilt>
+                        <span class="stock {{ $p->stok ? '' : 'out' }}">{{ $p->stok ? 'Stok '.$p->stok : 'Habis' }}</span>
                         @if($p->stok > 0)
                             <a class="product-link" href="{{ route('pesanan.create',['layanan'=>'atk','produk'=>$p->id]) }}" aria-label="Pesan {{ $p->nama }}"></a>
                         @endif
@@ -57,31 +71,27 @@
                             <i class="bi bi-box-seam" aria-hidden="true"></i>
                         @endif
                     </div>
-                    <div class="p-3">
-                        <div class="fw-semibold">{{ $p->nama }}</div>
-                        <div class="gp-small text-gp-muted mb-2" style="min-height: 2.6em;">{{ \Illuminate\Support\Str::limit($p->deskripsi, 60) }}</div>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="fw-semibold">Rp {{ number_format($p->harga, 0, ',', '.') }}</span>
-                            <span class="gp-small {{ $p->stok > 0 ? 'text-gp-muted' : 'text-danger' }}">{{ $p->stok > 0 ? 'Stok '.$p->stok : 'Habis' }}</span>
+
+                    <div class="info">
+                        <h2>{{ $p->nama }}</h2>
+                        <p>{{ \Illuminate\Support\Str::limit($p->deskripsi,60) }}</p>
+                        <div class="buy">
+                            <strong>Rp{{ number_format($p->harga,0,',','.') }}</strong>
+                            @if($p->stok > 0)
+                                <a href="{{ route('pesanan.create',['layanan'=>'atk','produk'=>$p->id]) }}" aria-label="Pesan {{ $p->nama }}">Pesan <i class="bi bi-arrow-right"></i></a>
+                            @endif
                         </div>
-                        @if($p->stok > 0)
-                        <a class="btn-pill btn-pill-sm mt-3" href="{{route('pesanan.create',['layanan'=>'atk','produk'=>$p->id])}}">Pesan <i class="bi bi-arrow-right"></i></a>
-                        @endif
                     </div>
                 </div>
-            </div>
         @empty
-            <div class="col-12"><div class="gp-panel text-center text-gp-muted">Produk tidak ditemukan.</div></div>
+            <p class="no-item">Produk tidak ditemukan. Coba kata lain atau <a href="{{ route('atk.katalog') }}">lihat semua produk</a>.</p>
         @endforelse
     </div>
-    <div class="mt-4">{{ $produk->links() }}</div>
-
-    <div class="gp-panel mt-5 d-flex flex-wrap justify-content-between align-items-center gap-3" style="background:var(--gp-ink);color:#fff;border-color:var(--gp-ink)">
-        <div>
-            <h2 class="gp-h2 mb-1">Beli ATK lewat pesanan.</h2>
-            <p class="mb-0" style="color:rgba(255,255,255,.7)">Pilih produk di keranjang ATK saat membuat pesanan, bisa sekalian dengan print dan jilid.</p>
-        </div>
-        <a href="{{ Route::has('pesanan.create') ? route('pesanan.create',['layanan'=>'atk']) : route('login') }}" class="btn-pill btn-pill-light">Buat pesanan <i class="bi bi-arrow-right"></i></a>
-    </div>
-</section>
+    {{ $produk->links() }}
+    <section class="atk-banner">
+        <div><h2>Beli ATK lewat pesanan.</h2><p>Gabungkan alat tulis, print, dan jilid dalam satu pesanan.</p></div>
+        <a href="{{ route('pesanan.create',['layanan'=>'atk']) }}">Buat pesanan <i class="bi bi-arrow-right"></i></a>
+    </section>
+ </div>
+</main>
 @endsection
