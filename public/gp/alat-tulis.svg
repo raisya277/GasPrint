@@ -1,0 +1,35 @@
+<!-- GasPrint | Bagian Adnan - ilustrasi katalog -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 305">
+<defs>
+ <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M0 15V0H15" stroke="#b7d5f0" fill="none"/></pattern>
+ <pattern id="tick" width="26" height="42" patternUnits="userSpaceOnUse"><path d="M0 0V17M13 0V9" stroke="#101d49" stroke-width="3"/></pattern>
+ <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="5" dy="9" stdDeviation="6" flood-color="#785314" flood-opacity=".22"/></filter>
+ <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#a4d6ff"/><stop offset="1" stop-color="#659edb"/></linearGradient>
+ <g id="ring"><circle r="6" fill="#101d49"/><rect x="-26" y="-3" width="29" height="7" rx="3" fill="white" stroke="#101d49" stroke-width="2"/></g>
+ <path id="star" d="M0-18Q2-2 16 0Q2 2 0 18Q-2 2-16 0Q-2-2 0-18"/>
+</defs>
+<g fill="#101d49"><use href="#star" x="130" y="63"/><use href="#star" x="451" y="147"/></g>
+<g fill="white"><use href="#star" transform="translate(96 93)scale(.8)"/><use href="#star" transform="translate(378 234)scale(1.5)"/></g>
+<path d="M20 218C110 180 53 119 37 161S91 249 168 166M375 81Q448 85 462 28" stroke="#101d49" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 8" fill="none"/>
+<g filter="url(#shadow)">
+<g transform="translate(133 236)rotate(-51)"><rect width="284" height="42" rx="5" fill="#101d49"/><rect y="-4" width="284" height="40" rx="5" fill="#fff"/><rect x="10" y="-3" width="264" height="30" fill="url(#tick)"/></g>
+<g transform="translate(155 58) rotate(-11)"><rect x="1" y="8" width="168" height="215" rx="12" fill="#101d49"/><rect x="4" y="4" width="162" height="213" rx="10" fill="white" stroke="#101d49" stroke-width="3"/><rect width="167" height="209" rx="10" fill="url(#blue)" stroke="#101d49" stroke-width="4"/>
+<rect x="22" y="3" width="141" height="198" fill="url(#grid)" opacity=".65"/>
+<path d="M25 0V208" stroke="#101d49" stroke-width="2"/>
+<rect x="43" y="40" width="105" height="60" rx="7" fill="white" stroke="#101d49" stroke-width="3"/>
+<text x="54" y="67" font-family="Arial,sans-serif" font-size="21" font-weight="900" letter-spacing="-1" fill="#101d49">GasPrint.</text>
+<path d="M55 81H132" stroke="#101d49" stroke-width="3"/>
+<use href="#ring" x="11" y="19"/><use href="#ring" x="11" y="43"/><use href="#ring" x="11" y="67"/><use href="#ring" x="11" y="91"/><use href="#ring" x="11" y="115"/><use href="#ring" x="11" y="139"/><use href="#ring" x="11" y="163"/><use href="#ring" x="11" y="187"/>
+<circle cx="103" cy="154" r="30" fill="#f7eb4f" stroke="white" stroke-width="5"/>
+<path d="M95 143v6m16-6v6m-22 7q14 21 28 0" fill="none" stroke="#101d49" stroke-width="4" stroke-linecap="round"/></g>
+<g transform="translate(313 233) rotate(-64)" stroke="#101d49" stroke-width="3" stroke-linejoin="round">
+<path d="M-20 14L22 0H192Q198 0 198 6V22Q198 28 192 28H22Z" fill="#ffe0b1"/>
+<path d="M-20 14L-5 9V19Z" fill="#101d49"/>
+<path d="M22 0H157V28H22L27 20L22 14L27 7Z" fill="#ffb531"/>
+<path d="M27 7H157V20H27L22 14Z" fill="#f7eb4f" stroke="none"/>
+<path d="M173 0H193Q199 0 199 7V21Q199 28 193 28H173Z" fill="#fa887b"/>
+<path d="M154 0H174V28H154ZM164 0V28" fill="white"/></g>
+<g transform="translate(405 212)rotate(-23)" stroke="#101d49" stroke-width="3"><rect width="85" height="42" rx="6" fill="#82b0db"/><rect y="-8" width="85" height="39" rx="6" fill="white"/><path d="M22-8H66V42H22Z" fill="#101d49"/><path d="M25-6H63V28H25Z" fill="#2c4882"/></g>
+</g>
+<path d="M422 81l17-16m-10 29 31-6m-32 18 20 6" stroke="#101d49" stroke-width="5" stroke-linecap="round"/>
+</svg>
