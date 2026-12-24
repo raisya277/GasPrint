@@ -1,4 +1,4 @@
-{{-- GasPrint | Bagian Naila --}}@extends('layouts.rekaman')
+@extends('layouts.rekaman')
 @section('title','Cetak tanpa antre')
 @section('content')
 <main>
@@ -46,11 +46,4 @@
 <div class="map"><img src="/gp/map.webp" alt="Lokasi pengambilan di sekitar Jl. Adisucipto, Colomadu"><iframe loading="lazy" title="Peta lokasi pengambilan" data-src="https://maps.google.com/maps?q={{$place}}&z=16&output=embed"></iframe></div>
 </div></section>
 </main>
-<footer><div class="wrap"><div class="columns">
-<div><small>ANGGOTA</small>Adnan<br>Naila<br>Raisya</div><div><small>JAM BUKA</small>Senin–Sabtu<br>08.00–20.00 WIB</div>
-<div><small>MENU</small><a href="#atas">Beranda</a><a href="#layanan">Layanan</a><a href="#harga">Daftar harga</a><button data-dialog="cara">Cara pesan</button></div>
-<div><small>AKUN</small>@auth<a href="/dashboard">Dashboard</a><a href="/profil">Profil</a>@else<a href="/login">Masuk</a><a href="/register">Daftar</a>@endauth
-@if(!auth()->check() || auth()->user()->isCustomer())<a href="/pesan">Buat pesanan</a>@endif</div>
-<a class="up" href="#atas" aria-label="Kembali ke atas">↑</a>
-</div><div class="credit">© 2026 GasPrint <span>Tugas PWBF</span></div></div><div class="flock" aria-hidden="true">@foreach([11,22,29,71,77,84,92] as $x)<svg style="left:{{$x}}%;top:{{($x*11)%49}}rem;width:{{12+$x%20}}rem" viewBox="0 0 30 12"><path fill="currentColor" d="M0 1Q10 1 15 7Q22 1 30 0Q20 4 15 11Q10 5 0 1"/></svg>@endforeach</div><div class="giant">GasPrint</div></footer>
 @endsection

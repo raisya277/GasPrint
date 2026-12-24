@@ -1,5 +1,5 @@
-{{-- GasPrint | Bagian Naila --}}{{-- Layout halaman publik. Pemilik: Naila.
-     Dipakai juga oleh: halaman login/daftar (Raisya) dan katalog ATK (Adnan) lewat @extends.
+{{-- Layout halaman publik. Pemilik: Anggota 2.
+     Dipakai juga oleh: halaman login/daftar (Deta) dan katalog ATK (Anggota 3) lewat @extends.
      Halaman dengan hero (beranda) menulis @section('nav_transparan', '1') supaya navbar transparan di atas langit. --}}
 <!DOCTYPE html>
 <html lang="id">
@@ -18,8 +18,9 @@
 <link rel="stylesheet" href="/gp/header.css">
 <link rel="stylesheet" href="/gp/tilt.css">
 <script defer src="/gp/tilt.js"></script>
+<link rel="stylesheet" href="{{ asset('gp/footer.css') }}">
 </head>
-<body>
+<body id="atas">
 @php
     $menu = [
         ['home', 'Beranda'],
@@ -89,52 +90,7 @@
 
 @yield('content')
 
-<footer class="gp-footer mt-5">
-    <div class="container">
-        <div class="row g-5">
-            <div class="col-lg-5">
-                <h2 class="gp-h3 mb-1">Lacak pesananmu</h2>
-                <p class="gp-small" style="color:rgba(255,255,255,.6)">Masukkan kode pesanan, contoh GP-0012.</p>
-                @if (Route::has('lacak'))
-                    <form action="{{ route('lacak') }}" method="GET" class="d-flex align-items-center gap-2">
-                        <input name="kode" class="gp-underline-input" placeholder="Kode pesanan" aria-label="Kode pesanan">
-                        <button class="btn btn-link text-white fs-4 p-0" aria-label="Lacak"><i class="bi bi-arrow-right"></i></button>
-                    </form>
-                @endif
-            </div>
-            <div class="col-6 col-lg-3">
-                {{-- Ganti dengan alamat & kontak toko yang sebenarnya --}}
-                <div class="gp-eyebrow mb-2" style="color:rgba(255,255,255,.45)">Lokasi</div>
-                <p class="gp-small mb-3">Nanasan, Malangjiwan, Colomadu<br>Karanganyar, Jawa Tengah 57177</p>
-                <div class="gp-eyebrow mb-2" style="color:rgba(255,255,255,.45)">Jam buka</div>
-                <p class="gp-small mb-0">Senin–Sabtu<br>08.00–20.00</p>
-            </div>
-            <div class="col-6 col-lg-2">
-                <div class="gp-eyebrow mb-2" style="color:rgba(255,255,255,.45)">Menu</div>
-                <ul class="list-unstyled vstack gap-1 gp-small">
-                    @foreach ($menu as [$nama, $label])
-                        @if (Route::has($nama))
-                            <li><a href="{{ route($nama) }}">{{ $label }}</a></li>
-                        @endif
-                    @endforeach
-                </ul>
-            </div>
-            <div class="col-6 col-lg-2">
-                <div class="gp-eyebrow mb-2" style="color:rgba(255,255,255,.45)">Akun</div>
-                <ul class="list-unstyled vstack gap-1 gp-small">
-                    @if (Route::has('login')) <li><a href="{{ route('login') }}">Masuk</a></li> @endif
-                    @if (Route::has('register')) <li><a href="{{ route('register') }}">Daftar</a></li> @endif
-                    @if (Route::has('pesanan.create')) <li><a href="{{ route('pesanan.create') }}">Buat pesanan</a></li> @endif
-                </ul>
-            </div>
-        </div>
-        <div class="d-flex justify-content-between gp-small mt-5" style="color:rgba(255,255,255,.45)">
-            <span>© {{ date('Y') }} GasPrint</span>
-            <span>Tugas PWBF</span>
-        </div>
-        <div class="gp-footer-wordmark" aria-hidden="true">GasPrint</div>
-    </div>
-</footer>
+@include('layouts.footer')
 
 <script src="/bootstrap.bundle.min.js"></script>
 <script src="/js/gasprint.js"></script>

@@ -1,5 +1,5 @@
-{{-- GasPrint | Bagian Naila --}}{{-- Layout halaman customer. Pemilik: Naila.
-     Dipakai juga oleh halaman pembayaran (Adnan) dan profil (Raisya) lewat @extends. --}}
+{{-- Layout halaman customer. Pemilik: Anggota 2.
+     Dipakai juga oleh halaman pembayaran (Anggota 3) dan profil (Deta) lewat @extends. --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -15,8 +15,9 @@
     <link href="/gp/customer.css" rel="stylesheet">
     @stack('styles')
 <link rel="stylesheet" href="/gp/header.css">
+<link rel="stylesheet" href="{{ asset('gp/footer.css') }}">
 </head>
-<body>
+<body id="atas">
 @php
     $kodeTerbaru = App\Models\Order::where('user_id',auth()->id())->aktif()->latest('id')->value('kode');
     $menu = [
@@ -101,6 +102,7 @@
 
     @yield('content')
 </main>
+@include('layouts.footer')
 
 <script src="/bootstrap.bundle.min.js"></script>
 <script src="/js/gasprint.js"></script>

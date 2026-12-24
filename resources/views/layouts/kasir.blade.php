@@ -1,4 +1,4 @@
-{{-- GasPrint | Bagian Adnan --}}<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -13,8 +13,9 @@
 <script defer src="/bootstrap.bundle.min.js"></script>
 <script defer src="/gp/kasir.js"></script>
 <link rel="stylesheet" href="/gp/header.css">
+<link rel="stylesheet" href="{{ asset('gp/footer.css') }}">
 </head>
-<body>
+<body id="atas">
 <nav class="gp-nav gp-nav-solid">
 <div class="container d-flex justify-content-between align-items-center">
 <a href="/" class="gp-logo" aria-label="Beranda GasPrint">@include('layouts.logo-kasir')</a>
@@ -43,5 +44,6 @@
 @endunless
 @yield('content')
 </main>
+@include('layouts.footer')
 @stack('scripts')
 </body></html>

@@ -1,4 +1,4 @@
-{{-- GasPrint | Bagian Adnan --}}{{-- Layout staf (kasir & percetakan). Pemilik: Adnan. --}}
+{{-- Layout staf (kasir & percetakan). Pemilik: Anggota 3. --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -12,8 +12,9 @@
     <link href="/bootstrap-icons.min.css" rel="stylesheet">
     <link href="/css/gasprint.css" rel="stylesheet">
     @stack('styles')
+<link rel="stylesheet" href="{{ asset('gp/footer.css') }}">
 </head>
-<body>
+<body id="atas">
 @php
     $role = auth()->user()->role;
     $menu = [];
@@ -77,6 +78,7 @@
         @yield('content')
     </main>
 </div>
+@include('layouts.footer')
 <script src="/bootstrap.bundle.min.js"></script>
 <script src="/js/gasprint.js"></script>
 @stack('scripts')

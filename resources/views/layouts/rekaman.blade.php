@@ -1,4 +1,4 @@
-{{-- GasPrint | Bagian Naila --}}<!doctype html>
+<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/gp/header.css">
 <link rel="stylesheet" href="/gp/tilt.css?v=2">
 <script defer src="/gp/tilt.js"></script>
+<link rel="stylesheet" href="{{ asset('gp/footer.css') }}">
 </head>
 <body id="atas" class="{{ request()->routeIs('lacak')?'tracking':'home' }}">
 <header>
@@ -17,6 +18,7 @@
 <div class="accounts">@auth<a class="pill" href="/dashboard">Dashboard</a>@else<a href="/login">Masuk</a><a class="pill" href="/register">Daftar</a>@endauth<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i class="bi bi-list"></i></button></div>
 </header>
 @yield('content')
+@include('layouts.footer')
 <dialog id="cara"><button class="close" aria-label="Tutup">×</button>
 <h3>Cara pesan</h3><h3>1. Pilih layanan</h3><p>Masuk sebagai pelanggan dan pilih Pesanan baru.</p>
 <h3>2. Cek total biaya</h3><p>Tambahkan dokumen, jilid, atau ATK. Periksa totalnya lalu pilih QRIS atau tunai.</p>
