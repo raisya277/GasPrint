@@ -9,11 +9,7 @@
                 <a href="{{ route('home') }}#atas">Beranda</a>
                 <a href="{{ route('home') }}#layanan">Layanan</a>
                 <a href="{{ route('home') }}#harga">Daftar harga</a>
-                @if(request()->routeIs('home'))
-                    <button type="button" data-dialog="cara">Cara pesan</button>
-                @else
-                    <a href="{{ route('cara-pesan') }}">Cara pesan</a>
-                @endif
+                <a href="{{ route('cara-pesan') }}">Cara pesan</a>
             </div>
             <div>
                 <small>AKUN</small>
