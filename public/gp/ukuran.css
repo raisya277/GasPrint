@@ -1,0 +1,60 @@
+/* Ukuran layar bersama untuk halaman GasPrint. Struk cetak tetap memakai ukuran aslinya. */
+@media screen {
+  :root {
+    --gp-page: min(90vw, 1150px);
+    --gp-bar: 74px;
+    --gp-title: clamp(44px, 6vw, 76px);
+    --gp-nav-text: clamp(14px, 1.35vw, 16px);
+  }
+  /* site.css menggunakan rem sebagai satuan desain, Bootstrap menggunakan rem standar. */
+  html:has(> body > header #nav) { font-size: clamp(.8px, .07874vw, 1px) }
+  body:is(.home,.tracking) {font-size:16px}
+  body > header:has(#nav), body .gp-nav > .container,
+  body > main.container, body > section.container, body > .container,
+  body.home .wrap, body .cara .wrap, body .atk .wrap,
+  body > main:is(.account,.track), body .gp-end .end-wrap {
+    width:var(--gp-page); max-width:100%; margin-inline:auto; padding-inline:0;
+  }
+  body > main.track {transform:none}
+  body > header:has(#nav) {
+    inset:0 0 auto; height:var(--gp-bar);font-size:var(--gp-nav-text);
+  }
+  body > header #nav a, body .gp-nav .gp-nav-links a, body .gp-nav a.gp-small {
+    font-size:var(--gp-nav-text);padding:.55em .6em;margin:0;
+  }
+  body > header svg,body .gp-nav .gp-logo svg {width:48px;height:auto}
+  body > header .accounts .pill {font-size:15px;height:40px;padding-inline:20px}
+  body .gp-nav.gp-nav-solid {display:flex;align-items:center;height:var(--gp-bar);padding:0}
+  body .gp-nav-spacer {height:var(--gp-bar)}
+  body .atk h1,body .cara h1,body .price-intro h1,body .welcome h1,
+  body .track h1,body section.container .gp-display,body main.container :is(.gp-h1,.hello h1) {
+    font-size:var(--gp-title);
+  }
+  body main.container {padding-top:clamp(24px,3vw,40px)!important}
+  .gp-app .gp-main {max-width:calc(1150px + 5rem);margin-inline:auto}
+}
+@media screen and (max-width:1100px) {
+  body .gp-nav .gp-nav-links a,body > header #nav a {padding-inline:.4em}
+}
+@media screen and (max-width:991px) {
+  :root {--gp-bar:64px}
+  body .gp-nav a.gp-small {font-size:13px}
+  body > header svg,body .gp-nav .gp-logo svg {width:40px}
+  body > header .accounts .pill {font-size:13px;height:36px;padding-inline:14px}
+}
+@media screen and (max-width:800px) {
+  html:has(> body > header #nav) {font-size:clamp(.86px,.16vw,1px)}
+  :root {--gp-title:clamp(36px,10.6vw,52px)}
+  body > header #nav a {font-size:16px;padding:10px 14px}
+  body > header .accounts {font-size:15px}
+  body > main.account > *,body > main.track > * {width:100%;max-width:560px;margin-inline:auto}
+}
+
+@media screen and (max-width:767px) {
+  /* Navigasi admin memakai dua baris di layar kecil. */
+  body:has(.gp-nav #links) {--gp-bar:96px}
+}
+@media screen and (min-width:801px) {
+  .home .hero .intro {left:calc((100% - var(--gp-page))/2)}
+  .home .hero .order {right:calc((100% - var(--gp-page))/2)}
+}

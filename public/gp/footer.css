@@ -1,5 +1,6 @@
 /* GasPrint | Bagian Naila - footer beranda, satuan lokal agar tidak mengubah Bootstrap */
 @import url("./font.css");
+@import url("./ukuran.css");
 .gp-end {
     --unit:min(.07874016vw,1.35px);
     --navy:#101D49;
@@ -47,3 +48,22 @@
 .gp-end .end-credit{border-top:1px solid #ffffff42;margin-top:3vw;padding-top:2vw;font-size:.9em}
 @media(max-width:650px){.gp-end .end-up{grid-column:2;grid-row:1}.gp-end .end-grid{display:grid;grid-template-columns:1fr auto;gap:22px}.gp-end .end-hours{font-size:12vw}.gp-end .end-printer{width:56vw;grid-column:1/-1;justify-self:center;margin:0}.gp-end .end-credit{margin:6vw 0 10vw;padding-top:5vw}}
 @media(prefers-reduced-motion:reduce){.gp-end .end-paper,.gp-end .end-lamp{animation:none}}
+
+/* Footer ringkas, tetap terbaca di layar kecil. */
+@media screen {
+  .gp-end {--unit:clamp(.8px,.07vw,.9px);padding-top:clamp(26px,3vw,40px)}
+  .gp-end .end-hours {font-size:min(5.6vw,70px)}
+  .gp-end .end-hours small {font-size:clamp(11px,1vw,14px)}
+  .gp-end .end-printer {width:min(21vw,247px)}
+  .gp-end .end-credit {margin:clamp(20px,2vw,26px) 0 32px;padding-top:16px;font-size:clamp(13px,1.1vw,15px)}
+  .gp-end .end-brand {font-size:min(18vw,228px)}
+  .gp-end .end-birds {width:70%;max-width:900px;margin:auto;transform:translateY(-12px)}
+}
+@media screen and (max-width:650px) {
+  .gp-end .end-grid {gap:14px}
+  .gp-end .end-hours {font-size:min(10vw,46px)}
+  .gp-end .end-printer {width:min(44vw,198px);margin:0}
+  .gp-end .end-up {width:38px;height:38px}
+  .gp-end .end-brand {font-size:21vw}
+  .gp-end .end-birds {width:90%}
+}
