@@ -3,7 +3,7 @@
 @section('title', 'Cara Pesan')
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('gp/cara-pesan.css') }}">
+<link rel="stylesheet" href="{{ asset('gp/cara-pesan.css') }}?v=biru-kuning">
 @endpush
 
 @section('content')
