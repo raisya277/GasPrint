@@ -1,5 +1,5 @@
-{{-- GasPrint | Bagian Raisya --}}{{-- Layout admin. Pemilik: Raisya.
-     Dipakai juga oleh CRUD layanan (Naila) dan CRUD produk (Adnan) lewat @extends('layouts.admin').
+{{-- Layout admin. Pemilik: Deta.
+     Dipakai juga oleh CRUD layanan (Anggota 2) dan CRUD produk (Anggota 3) lewat @extends('layouts.admin').
      Menu memakai Route::has supaya tidak error saat route anggota lain belum di-merge. --}}
 <!DOCTYPE html>
 <html lang="id">
@@ -14,8 +14,9 @@
     <link href="/bootstrap-icons.min.css" rel="stylesheet">
     <link href="/css/gasprint.css" rel="stylesheet">
     @stack('styles')
+<link rel="stylesheet" href="{{ asset('gp/footer.css') }}">
 </head>
-<body>
+<body id="atas">
 @php
     $menuUtama = [
         ['admin.dashboard', 'admin.dashboard', 'bi-grid-1x2', 'Dashboard'],
@@ -85,6 +86,7 @@
         @yield('content')
     </main>
 </div>
+@include('layouts.footer')
 <script src="/bootstrap.bundle.min.js"></script>
 <script src="/js/gasprint.js"></script>
 @stack('scripts')
