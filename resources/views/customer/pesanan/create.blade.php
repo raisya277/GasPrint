@@ -1,4 +1,8 @@
-{{-- GasPrint | Bagian Naila --}}@extends('layouts.customer')
+{{-- GasPrint | Bagian Naila - form pesanan pelanggan dan keranjang ATK --}}
+@push('styles')
+<link rel="stylesheet" href="{{ asset('gp/keranjang-atk.css') }}">
+@endpush
+@extends('layouts.customer')
 
 @section('title')
     Buat pesanan <span class="gp-fade">baru.</span>
@@ -10,6 +14,17 @@
     $dataJilid = $hargaJilid->mapWithKeys(fn ($h) => [$h->id => ['harga' => $h->harga, 'label' => $h->label(), 'hardcover' => $h->isHardcover()]]);
     $pilihanPrint = (request('layanan') === 'print' ? $hargaPrint->firstWhere('id',request()->integer('tarif'))?->id : null) ?? $hargaPrint->sortBy('harga')->first()?->id;
     $pilihanJilid = (request('layanan') === 'jilid' ? $hargaJilid->firstWhere('id',request()->integer('tarif'))?->id : null) ?? $hargaJilid->sortBy('harga')->first()?->id;
+    $posisiATK = [
+        'pulpen gel hitam 0.5' => '0% 0%',
+        'stopmap folio' => '33.3333% 0%',
+        'pensil 2b' => '66.6667% 0%',
+        'penghapus' => '100% 0%',
+        'map plastik kancing' => '0% 100%',
+        'stabilo' => '33.3333% 100%',
+        'sticky notes' => '66.6667% 100%',
+        'kertas hvs a4 (1 rim)' => '100% 100%',
+    ];
+    $urutanATK = array_flip(array_keys($posisiATK));
     $dataProduk = $produk->mapWithKeys(fn ($p) => [$p->id => ['nama' => $p->nama, 'harga' => (int) $p->harga, 'stok' => (int) $p->stok]]);
 @endphp
 
@@ -31,7 +46,7 @@
                 <p class="gp-small text-gp-muted">Kamu bisa memilih lebih dari satu layanan.</p>
                 <div class="choices">
                 @foreach(['print'=>['printer','Print'], 'jilid'=>['journal-bookmark','Jilid'], 'atk'=>['pencil-square','ATK']] as $key=>[$icon,$label])
-                    @php($off = ($key==='print' && $hargaPrint->isEmpty()) || ($key==='jilid' && $hargaJilid->isEmpty()))
+                    @php($off = ($key==='print' && $hargaPrint->isEmpty()) || ($key==='jilid' && $hargaJilid->isEmpty()) || ($key==='atk' && $produk->isEmpty()))
                     <label><i class="bi bi-{{ $icon }}"></i>{{ $namaLayanan[$key] ?? $label }}{{ $off?' (tutup)':'' }}
                         <input type="checkbox" class="form-check-input" name="pakai_{{ $key }}" id="pakai_{{ $key }}" value="1"
                         @disabled($off) @checked(!$off && (session()->hasOldInput() ? old('pakai_'.$key) : request('layanan','print')===$key))>
@@ -121,13 +136,48 @@
                 </div>
             </fieldset>
             <div class="gp-panel" id="atkPanel">
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                    <div class="d-flex align-items-center gap-3"><h2 class="gp-h3 mb-0">Alat tulis</h2></div>
-                    <button type="button" class="btn-pill btn-pill-outline" data-bs-toggle="offcanvas" data-bs-target="#drawerAtk" @disabled($produk->isEmpty())>
-                        <i class="bi bi-bag-plus"></i>Pilih ATK <span class="badge rounded-pill text-bg-dark" id="jumlahAtk">0</span>
-                    </button>
+                <div class="atk-head">
+                <h2 class="gp-h3 mb-0">Alat tulis</h2>
+                <span id="jumlahAtk">
+                </span>
+                <label class="atk-search">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="10" cy="10" r="7"/>
+                <path d="m15 15 6 6"/>
+                </svg>
+                <input id="cariAtk" type="search" placeholder="Cari ATK..." aria-label="Cari alat tulis" aria-controls="rail" autocomplete="off">
+                </label>
+                <button type="button" id="prevATK" aria-label="Produk sebelumnya">←</button>
+                <button type="button" id="nextATK" aria-label="Produk berikutnya">→</button>
                 </div>
-                <div id="daftarAtkTerpilih" class="gp-small text-gp-muted mt-3">{{ $produk->isEmpty() ? 'Katalog ATK belum tersedia.' : 'Belum ada ATK dipilih.' }}</div>
+                <div id="atkEmpty" role="status" hidden>Produk tidak ditemukan. Coba kata lain atau <button type="button" id="resetAtk">lihat semua</button>.</div>
+                <div id="rail" tabindex="0" aria-label="Pilihan alat tulis">
+                @foreach ($produk->sortBy(fn($p) => $urutanATK[strtolower(trim($p->nama))] ?? 99) as $p)
+                    @php($posisi = $posisiATK[strtolower(trim($p->nama))] ?? null)
+                    <div class="rail-card">
+                        <button type="button" class="photo" aria-label="Pilih {{ $p->nama }}">
+                            @if ($p->foto)
+                                <img src="{{ route('atk.foto', $p->id) }}" alt="" loading="lazy">
+                            @elseif ($posisi)
+                                <span style="background-position:{{ $posisi }}"></span>
+                            @else
+                                <i class="bi bi-pencil" aria-hidden="true"></i>
+                            @endif
+                        </button>
+                        <div class="rail-info">
+                            <span>{{ $p->nama }}</span>
+                            <strong>Rp {{ number_format($p->harga, 0, ',', '.') }}</strong>
+                            <small>Stok {{ $p->stok }}</small>
+                            <div class="rail-qty">
+                                <button type="button" data-step="-1" aria-label="Kurangi {{ $p->nama }}">−</button>
+                                <input aria-label="Jumlah {{ $p->nama }}" type="number" name="atk[{{ $p->id }}]" min="0" max="{{ min($p->stok, 100) }}" value="{{ old('atk.'.$p->id, request('produk')==$p->id ? 1:0) }}" class="input-atk" data-id="{{ $p->id }}">
+                                <button type="button" class="inc" data-step="1" aria-label="Tambah {{ $p->nama }}">+</button>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+                </div>
+                <div id="daftarAtkTerpilih" class="gp-small text-gp-muted mt-3">{{ $produk->isEmpty() ? 'Katalog ATK belum tersedia.' : 'Geser untuk melihat produk lain. Ketuk gambar untuk menambah barang.' }}</div>
             </div>
 
             <div class="gp-panel">
@@ -156,34 +206,6 @@
         </div>
     </div>
 
-    {{-- DRAWER ATK (offcanvas) --}}
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="drawerAtk" style="width: min(420px, 100vw)">
-        <div class="offcanvas-header">
-            <h2 class="gp-h3 mb-0">Keranjang ATK</h2>
-            <button type="button" aria-label="Tutup" class="btn-close" data-bs-dismiss="offcanvas"></button>
-        </div>
-        <div class="offcanvas-body vstack gap-2">
-            @foreach ($produk as $p)
-                <div class="d-flex align-items-center gap-2 py-2 border-bottom">
-                    @if ($p->foto)
-                    <img src="{{ route('atk.foto', $p->id) }}" width="42" height="42" class="object-fit-cover rounded-3" alt="">
-                    @endif
-                    <div class="flex-grow-1">
-                        <div class="fw-bold gp-small">{{ $p->nama }}</div>
-                        <div class="gp-small text-gp-muted">Rp {{ number_format($p->harga, 0, ',', '.') }} · stok {{ $p->stok }}</div>
-                    </div>
-                    <div class="qty">
-                        <button type="button" data-step="-1" aria-label="Kurangi {{ $p->nama }}">−</button>
-                        <input aria-label="Jumlah {{ $p->nama }}" type="number" name="atk[{{ $p->id }}]" min="0" max="{{ min($p->stok, 100) }}" value="{{ old('atk.'.$p->id, request('produk')==$p->id ? 1:0) }}" class="input-atk" data-id="{{ $p->id }}">
-                        <button type="button" data-step="1" aria-label="Tambah {{ $p->nama }}">+</button>
-                    </div>
-                </div>
-            @endforeach
-        </div>
-        <div class="p-3 border-top">
-            <button type="button" class="btn-pill w-100 justify-content-center" data-bs-dismiss="offcanvas">Simpan pilihan</button>
-        </div>
-    </div>
 </form>
 @endif
 @endsection
@@ -198,6 +220,46 @@
 
     var form = document.getElementById('formPesanan');
     if (!form) return;
+    const rail=document.getElementById('rail'),prev=document.getElementById('prevATK'),next=document.getElementById('nextATK');
+    const search = document.getElementById('cariAtk');
+    const empty = document.getElementById('atkEmpty');
+    function bounds() {
+        prev.disabled = rail.scrollLeft < 1;
+        next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+    }
+    // Sembunyikan kartu saja agar jumlah produk tetap terkirim saat pencarian aktif.
+    function filterAtk() {
+        const words = search.value.toLowerCase().trim().split(/ +/);
+        let count = 0;
+        for (const card of rail.children) {
+            const name = card.querySelector('.rail-info span').textContent.toLowerCase();
+            card.hidden = !words.every(word => name.includes(word));
+            if (!card.hidden) count++;
+        }
+        empty.hidden = count > 0;
+        rail.hidden = count === 0;
+        rail.scrollLeft = 0;
+        bounds();
+    }
+    search.addEventListener('input', filterAtk);
+    search.addEventListener('keydown', e => {
+        if (e.key === 'Enter') e.preventDefault();
+    });
+    document.getElementById('resetAtk').onclick = () => {
+        search.value = '';
+        filterAtk();
+        search.focus();
+    };
+    rail.onscroll = bounds;
+    new ResizeObserver(bounds).observe(rail);
+    [prev,next].forEach((btn,i)=>btn.onclick=()=>{
+        const first=rail.querySelector('.rail-card:not([hidden])');
+        if(!first) return;
+        const step=first.offsetWidth+14;
+        rail.scrollBy({left:(i?1:-1)*step*Math.max(1,Math.floor(rail.clientWidth/step)),behavior:'smooth'});
+    });
+    rail.querySelectorAll('.photo').forEach(b=>b.onclick=()=>b.parentNode.querySelector('.inc').click());
+
     var rp = function (n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); };
     var nilai = function (id) { return parseInt(document.getElementById(id).value, 10) || 0; };
     var cek = function (id) { return document.getElementById(id).checked; };
@@ -253,6 +315,10 @@
             var qty = Math.max(0,Math.min(Number(inp.max),parseInt(inp.value,10)||0));
             if(inp.value !== '') inp.value = qty;
             var p = PRODUK[inp.dataset.id];
+            const card=inp.closest('.rail-card');
+            card.classList.toggle('on',qty>0);
+            card.querySelector('[data-step="-1"]').disabled=qty===0;
+            card.querySelector('.inc').disabled=card.querySelector('.photo').disabled=qty>=Number(inp.max);
             if (qty > 0 && p) {
                 var subA = p.harga * qty;
                 total += subA;
@@ -261,9 +327,9 @@
                 teksAtk.push(p.nama + ' × ' + qty);
             }
         });
-        document.getElementById('jumlahAtk').textContent = jumlahAtk;
+        document.getElementById('jumlahAtk').textContent = jumlahAtk+' item';
         if (Object.keys(PRODUK).length) {
-            document.getElementById('daftarAtkTerpilih').textContent = teksAtk.length ? teksAtk.join(', ') : 'Belum ada ATK dipilih.';
+            document.getElementById('daftarAtkTerpilih').textContent = teksAtk.length ? teksAtk.join(', ') : 'Geser untuk melihat produk lain. Ketuk gambar untuk menambah barang.';
         }
 
         var fisik = sumber === 'fisik' && (cek('pakai_print') || cek('pakai_jilid'));
@@ -310,15 +376,10 @@
     form.addEventListener('input', hitung);
     form.addEventListener('change', hitung);
     form.addEventListener('submit', function (e) {
-        if (document.getElementById('drawerAtk').classList.contains('show')) {
-            e.preventDefault();
-            bootstrap.Offcanvas.getInstance(document.getElementById('drawerAtk')).hide();
-            return;
-        }
         if(cek('pakai_atk') && !nilaiAtk()){
             e.preventDefault();
             document.getElementById('orderError').textContent = 'Tambahkan produk ke keranjang atau hapus pilihan ATK.';
-            bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('drawerAtk')).show();
+            search.focus();
             return;
         }
         if (!cek('pakai_print') && !cek('pakai_jilid') && !nilaiAtk()) {
@@ -341,6 +402,8 @@
         }
     });
     hitung();
+    const selected=rail.querySelector('.on');
+    if(selected) rail.scrollLeft=selected.offsetLeft-rail.firstElementChild.offsetLeft;
 })();
 </script>
 @endpush
