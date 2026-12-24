@@ -8,7 +8,7 @@
 :where(.hero .stage svg) {position:absolute;inset:0 auto auto 0;width:100%}
 :where(.hero .stage svg.machine) {width:35%;left:32.5%;top:40%}
 </style>
-<link rel="stylesheet" href="/gp/beranda.css?v=4">
+<link rel="stylesheet" href="/gp/beranda.css?v=5">
 <script defer src="/gp/printer.js?v=4"></script>
 @endpush
 @extends('layouts.rekaman')
@@ -53,8 +53,8 @@
 @endforeach
 </div></div></section>
 </div>
-<section class="services"><div class="wrap">
-<div class="more" style="margin-top:0"><h2>Lebih dari <span>sekadar cetak.</span></h2><a class="pill" href="/cara-pesan">Lihat cara pesan <i class="bi bi-arrow-right"></i></a></div>
+<section class="services" id="fitur"><div class="wrap">
+<div class="more" style="margin-top:0"><h2>Lebih dari <span>sekadar cetak.</span></h2></div>
 <div class="cards">
 @foreach([['geo-alt-fill','Lacak Pesanan','Lacak','/lacak'],['qr-code','Bayar QRIS atau di Tempat','Selengkapnya','/cara-pesan#pembayaran'],['list-check','Antrean yang Rapi','Lihat harga','#harga']] as [$icon,$title,$cta,$url])
 <article>

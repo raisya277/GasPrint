@@ -27,3 +27,15 @@
 .hero .order i{font-size:6vw}
 }
 @media(prefers-reduced-motion:reduce){.hero .word div{background-position:100%}}
+
+/* Bagian Naila - ketiga kartu mengikuti warna kartu QRIS. */
+.home .cards article {
+    background: linear-gradient(165deg, #fffcb4, #f7ed5e 50%, #a0bfc6);
+    color: var(--n);
+}
+.home .cards article > :is(i, svg) {color: inherit}
+.home .cards article .pill:is(:hover, :focus-visible) {
+    background: var(--n);
+    color: white;
+    border-color: transparent;
+}
