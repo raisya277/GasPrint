@@ -49,3 +49,7 @@ Route::middleware(['auth', 'role:percetakan,admin'])->prefix('percetakan')->name
 Route::middleware(['auth', 'role:admin', \App\Http\Middleware\AdminResponse::class])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('produk', ProdukController::class)->except('show')->parameters(['produk' => 'product']);
 });
+
+// Bagian Adnan. Tautan simulasi lintas perangkat, tanpa akses ke akun pelanggan.
+Route::match(['get', 'post'], '/simulasi-qr/{order:kode}', \App\Http\Controllers\SimulasiQrController::class)
+    ->middleware(['signed', 'throttle:60,1'])->name('simulasi.qr');
