@@ -1,4 +1,4 @@
-{{-- GasPrint | Bagian Raisya --}}<!doctype html>
+<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -11,8 +11,9 @@
 @endforeach
 <!--endstyles-->
 <link rel="stylesheet" href="/gp/header.css">
+<link rel="stylesheet" href="{{ asset('gp/footer.css') }}">
 </head>
-<body>
+<body id="atas">
 <nav class="gp-nav gp-nav-solid">
 <div class="container d-flex justify-content-between align-items-center">
 <a class="gp-logo" href="/" aria-label="Beranda GasPrint">@include('layouts.logo-kasir')</a>
@@ -42,6 +43,7 @@
 </section>
 <div id="page"></div>
 </main>
+@include('layouts.footer')
 <dialog id="modal" class="gp-panel"></dialog>
 <div id="notice" role="status" hidden></div>
 <!--script-->
